@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Guided home{% endblock %}
+{% block content %}
+<p class="eyebrow">Guided intake · Plain language</p>
+<h1>What do you need to do?</h1>
+<p>Choose who this is for first — wording and next steps adapt. Then pick a starting point. Nothing is sent, signed or filed.</p>
+<div class="perspective-bar">
+  <span class="kicker">Who is this for?</span>
+  <ul class="perspective-pills">
+    <li><a href="/guided?perspective=employee">Employee</a></li>
+    <li><a href="/guided?perspective=employer">Employer / manager</a></li>
+    <li><a href="/guided?perspective=practitioner">HR / labour practitioner</a></li>
+    <li><a href="/guided?perspective=helper">Someone helping another person</a></li>
+  </ul>
+</div>
+<div class="principle-strip">
+  <div class="principle-item"><strong>No signup is needed.</strong> You do not need an account or an API key to start.</div>
+  <div class="principle-item principle-item-warn"><strong>Unknown is a valid answer.</strong> Every factual question has an “{{ unknown_label }}” option. If you choose it, we will show the answer as missing rather than guessing.</div>
+</div>
+<h2>Choose a starting point</h2>
+<ul class="cards">
+  {% for card in cards %}
+  <li>
+    <a class="card-link" href="{{ card.href }}">
+      <span class="card-title">{{ card.title }}</span>
+      <span class="card-desc">{{ card.description }}</span>
+      <span class="card-foot" aria-hidden="true">Open starting point →</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+<div class="note-box"><p>Writing about something that happened? <a href="/guided/incident">Write an incident note</a> — your words are a note, not proof.</p></div>
+{% endblock %}

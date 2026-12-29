@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<p class="eyebrow">Guided intake · Starting page</p>
+<h1>{{ wizard.title }} — your starting note</h1>
+<ol class="step-cue" aria-label="Progress">
+  <li class="is-done">1. Starting note</li>
+  <li class="is-current">2. Review note</li>
+</ol>
+<p class="status status-copper"><span class="badge st-copper">Starting note only</span> {{ status_text }}</p>
+{% set prose_labels = ("What you noted", "Anything else, in your own words (a note, not proof)") %}
+{% set missing_sentinels = ("Not given", "Not written", "Not provided", "Unknown", "Not given — I don't know", "Not written — unknown is a valid answer") %}
+<dl class="summary">
+  {% for label, value in rows %}
+  {% set vs = value|string %}
+  {% set vt = vs.strip() %}
+  <dt>{{ label }}</dt>
+  {% if (label not in prose_labels) and ((vt in missing_sentinels) or vt.endswith("(I don't know was also ticked)")) %}
+  <dd class="sum-missing"><span class="badge st-warn">Missing</span> {{ value }}</dd>
+  {% else %}
+  <dd class="num">{{ value }}</dd>
+  {% endif %}
+  {% endfor %}
+</dl>
+<div class="note-box"><p>Nothing here is saved or sent. Go back to change anything, or return to the guided home to pick another starting point.</p></div>
+<div class="action-row">
+  <a class="back-link" href="/guided/wizard/{{ wizard.slug }}">Change my starting note</a>
+  <a class="back-link" href="/guided">Back to guided home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,324 @@
+{
+ "generated_by": "lead Phase 3 enrichment",
+ "entries": [
+  {
+   "file": "LRA-66-1995.pdf",
+   "title": "Labour Relations Act 66 of 1995",
+   "instrument": "Act 66 of 1995",
+   "official_url": "https://www.gov.za/documents/labour-relations-act",
+   "pages": 222,
+   "sha256": "309a8fcb0e8001d9b34c04480ccd1003c1c194ec5bfa57b9c573cd0c4a7a72cd",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "ccma:referral_period"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "As-amended text held; commencement history per Act \u2014 verify current consolidation before operative use."
+  },
+  {
+   "file": "BCEA-75-1997.pdf",
+   "title": "Basic Conditions of Employment Act 75 of 1997",
+   "instrument": "Act 75 of 1997",
+   "official_url": "https://www.gov.za/documents/basic-conditions-employment-act",
+   "pages": 40,
+   "sha256": "2c3ed41edb6833d4ab1faf31f8f182cb3081488ca4fdfb1480c121f8df29db9e",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "pay:ordinary_hours",
+    "pay:earnings_threshold"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "Original 1997 Act held. Check amendments before broader reliance. Working-time review limited to ss 6, 7 and 9(1)."
+  },
+  {
+   "file": "Code-of-Practice-Dismissal-Gazette-53294-2025-09-04.pdf",
+   "title": "Code of Practice: Dismissal (Gazette 53294)",
+   "instrument": "Gazette 53294, 4 Sep 2025",
+   "official_url": "https://www.gov.za/documents/notices/labour-relations-act-code-practice-dismissal-04-sep-2025",
+   "source_id": "CODE-DISMISSAL-G53294-2025",
+   "document_url": "https://www.gov.za/sites/default/files/gcis_document/202509/53294gen3470.pdf",
+   "locator_check": "2026-12-26, official bytes and page images verified. One-based PDF pages. Citation correction only from dismissal-procedure/1.0.0-lead.",
+   "page_map": [
+    {"printed": 6, "pdf": 4, "items": "5(1) fairness"},
+    {"printed": 7, "pdf": 5, "items": "7(1)-(2) reason for misconduct dismissal"},
+    {"printed": 8, "pdf": 6, "items": "9 sanction, 10 consistency"},
+    {"printed": 9, "pdf": 7, "items": "11(2) response, (3) enquiry, (4)(a)-(d) notice, preparation and representations, assistance, language, (6) exceptional circumstances"}
+   ],
+   "pages": 16,
+   "sha256": "7e7db0ba60e1290d01d48bc6af56b5b7db1582607a011549f688905e8a104993",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "dismissal:*"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "partial (scanned/OCR or image pages)",
+    "effective_dates": "Effective 4 September 2025 (Notice 3470 of 2025, repealed Schedule 8 and 1999 Operational Requirements Code; verified via authoritative secondary sources 2026-12-27; local scanned PDF commencement clause not OCR-extracted)",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "Procedural locators verified on printed p.9 (PDF p.7), item 11. Effective 4 September 2025 (repealed Schedule 8 & 1999 Code); application interpretation awaits professional review."
+  },
+  {
+   "file": "CCMA-Rules-Gazette-55620-GN4208-2026-10-23.pdf",
+   "title": "CCMA Rules (Gazette 55620, GN 4208)",
+   "instrument": "Gazette 55620, GN 4208, 23 Oct 2026",
+   "official_url": "https://www.gov.za/sites/default/files/gcis_document/202610/55620gen4208.pdf",
+   "pages": 109,
+   "sha256": "6290b57c41f4d97161b7fa1a2064275b9cad72ac1f0e1d854db87ac7ceb773d0",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "ccma:*"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "Rule 3 time-calculation verified by OCR (Gazette printed p.302): calendar days, first excluded/last included, weekend/holiday roll-forward for Rules; statutory periods per Interpretation Act s4 footnote",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "partially verified (Rule 3); commencement unverified \u2014 not legally reviewed",
+   "outstanding": "Commencement/transitional provisions not found in notice/extracted pages \u2014 all computed dates remain TENTATIVE; statutory vs Rules counting distinguished in ccma-dates rule."
+  },
+  {
+   "file": "EEA-55-1998.pdf",
+   "title": "Employment Equity Act 55 of 1998",
+   "instrument": "Act 55 of 1998",
+   "official_url": "https://www.gov.za/documents/acts",
+   "pages": 28,
+   "sha256": "58c66358e5bc1b3d2e8221f1093c2bf980588cb0265b1d08448306f9ad03782c",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "grievances:context"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "Original 1998 Gazette. Read with Acts 47 of 2013 and 4 of 2022 for current grievance context. No liability determination."
+  },
+  {
+   "file": "EEA-Harassment-Code-Gazette-46056.pdf",
+   "title": "EEA Code of Good Practice: Harassment (Gazette 46056)",
+   "instrument": "Gazette 46056",
+   "official_url": "https://www.gov.za/documents/notices/employment-equity-act-code-good-practice-prevention-and-elimination-harassment",
+   "pages": 31,
+   "sha256": "0f89dbac88a8ed003b202c5e8480ebbcc41939824e6e8021fa1f1d6e2f2b23fc",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "grievances:escalation"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "GN R1890 p14 effective on publication 18 March 2022. Items 10 and 11 (pp38-44) technically checked for procedural guidance only. Escalation and human review only."
+  },
+  {
+   "source_id": "NMW-Act-9-2018",
+   "file": "NMW-Act-9-2018.pdf",
+   "title": "National Minimum Wage Act 9 of 2018",
+   "instrument": "Act 9 of 2018",
+   "official_url": "https://www.gov.za/documents/acts/national-minimum-wage-act-9-2018-english-tshivenda-27-nov-2018",
+   "pages": 21,
+   "sha256": "cec294beadbae4cc18710b04615f47d0ef5ec5841c4220b5b1e3c722cfdbd2e7",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "pay:nmw_minimum_wage"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "Original Act ss3–5. Confirm coverage, exemptions, eligible pay and more favourable terms."
+  },
+  {
+   "source_id": "NMW-AMEND-2026-G54-54075",
+   "effective_from": "2026-03-01",
+   "checked_through": "2026-12-27",
+   "file": "NMW-Amendment-2026-Gazette-54075.pdf",
+   "title": "National Minimum Wage Amendment 2026 (Gazette 54075)",
+   "instrument": "Gazette 54075, 3 Feb 2026; binding 1 Mar 2026",
+   "official_url": "https://www.gov.za/sites/default/files/gcis_document/202602/54075rg11941gon7083.pdf",
+   "pages": 5,
+   "sha256": "c6a205ec4fb70fc1fbdb4b5ecc218895fad671ecf78d88a1ffcb0a5f1f51a557",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "pay:nmw_minimum_wage"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "R.7083 pp.3–5. R30.23 standard/farm/domestic, R16.62 EPWP, Schedule 2 weekly bands, Contract Cleaning SD1 hourly A R33.27 and C R30.33. Check coverage separately. KZN and other agreements require review."
+  },
+  {
+   "file": "POPIA-4-2013.pdf",
+   "title": "Protection of Personal Information Act 4 of 2013",
+   "instrument": "Act 4 of 2013",
+   "official_url": "https://www.gov.za/documents/protection-personal-information-act",
+   "pages": 75,
+   "sha256": "148e8d014a41926f2c4c596074a1dd5f7b75735fcd3e8b7ae5edfadbb7f5d212",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "vault:design"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "Design input only; no compliance claim."
+  },
+  {
+   "file": "Public-Holidays-Act-36-1994.pdf",
+   "title": "Public Holidays Act 36 of 1994",
+   "instrument": "Act 36 of 1994",
+   "official_url": null,
+   "pages": 5,
+   "sha256": "8d00140574c4127a7fb0f021b0ad94a55e6af586aa532b88e57adc114a09368b",
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [
+    "ccma:dates"
+   ],
+   "verification": {
+    "provenance": "official (gov.za/CCMA domain)",
+    "file_integrity": "SHA-256 computed and stored",
+    "text_extraction": "verified for cited pages",
+    "effective_dates": "see notes",
+    "rule_implementation": "see dependent rules",
+    "legal_review": "none \u2014 practitioner validation outstanding",
+    "practitioner_validated": false
+   },
+   "status": "technically-checked (not legally reviewed)",
+   "outstanding": "Annual holiday list still requires official yearly source."
+  },
+  {
+   "source_id": "GG52232-R5970",
+   "file": null,
+   "title": "BCEA earnings threshold \u2014 Government Gazette 52232, Notice R5970 (p.3)",
+   "instrument": "R261,748.45 per annum from 2025-04-01 through 2026-04-30; above only: ss 9\u201312, 14\u201316, 17(2), 18(3)",
+   "official_url": "https://www.labour.gov.za/DocumentCenter/Regulations%20and%20Notices/Notices/Basic%20Conditions%20of%20Employment/Basic%20Conditions%20of%20Employment%20Act%20Determination%20Earnings%20Threshold%202025.pdf",
+   "pages": 4,
+   "sha256": "629567659ae05858657649190115ab536a2bd561340f54bef4d74dfefefab2e1",
+   "retrieved_at": "2026-12-27",
+   "effective_from": "2025-04-01",
+   "amount": "261748.45",
+   "dependent_rules": [
+    "pay:earnings_threshold",
+    "pay:ordinary_hours"
+   ],
+   "verification": {
+    "provenance": "Department of Employment and Labour Gazette PDF",
+    "file_integrity": "SHA-256 of official PDF archived in BDR-01 evidence",
+    "text_extraction": "Printed p.3 inspected",
+    "effective_dates": "2025-04-01",
+    "rule_implementation": "BCEA s6(3) strict excess only",
+    "legal_review": "none",
+    "practitioner_validated": false
+   },
+   "status": "verified",
+   "outstanding": "Practitioner validation outstanding."
+  },
+  {
+   "source_id": "GG54544-7384",
+   "file": null,
+   "title": "BCEA earnings threshold \u2014 Government Gazette 54544, Notice 7384 (p.3)",
+   "instrument": "R269,600.90 per annum from 2026-05-01; above only: ss 9\u201312, 14\u201316, 17(2), 18(3)",
+   "official_url": "https://www.labour.gov.za/DocumentCenter/Regulations%20and%20Notices/Notices/Basic%20Conditions%20of%20Employment/Basic%20Conditions%20of%20Employment%20Act_Determination%20Earnings%20Threshold2026.pdf",
+   "pages": 4,
+   "sha256": "1b75eee97e920faf3f835741b19fc4f6e3bf4855a9616a9e9e5cbaa1088fd24e",
+   "retrieved_at": "2026-12-27",
+   "effective_from": "2026-05-01",
+   "amount": "269600.90",
+   "dependent_rules": [
+    "pay:earnings_threshold",
+    "pay:ordinary_hours"
+   ],
+   "verification": {
+    "provenance": "Department of Employment and Labour Gazette PDF",
+    "file_integrity": "SHA-256 of official PDF archived in BDR-01 evidence",
+    "text_extraction": "Printed p.3 inspected",
+    "effective_dates": "2026-05-01",
+    "rule_implementation": "BCEA s6(3) strict excess only",
+    "legal_review": "none",
+    "practitioner_validated": false
+   },
+   "status": "verified",
+   "outstanding": "Practitioner validation outstanding."
+  },
+  {
+   "file": null,
+   "title": "Van Wyk and Others v Minister of Employment and Labour [2025] ZACC 20 (parental leave)",
+   "instrument": "Constitutional Court judgment (2025); BCEA s25 & UIF Act ss24,26,27,29 declared unconstitutional per CGE statement",
+   "official_url": "https://www.gov.za/news/media-statements/commission-gender-equality-welcomes-constitutional-court%E2%80%99s-judgment-parental",
+   "pages": null,
+   "sha256": null,
+   "retrieved_at": "2026-12-15",
+   "dependent_rules": [],
+   "verification": {
+    "provenance": "gov.za summary only",
+    "file_integrity": "no local file",
+    "text_extraction": "summary fetched; judgment operative order NOT retrieved",
+    "effective_dates": "unverified",
+    "rule_implementation": "none \u2014 parental-leave calculators disabled",
+    "legal_review": "none",
+    "practitioner_validated": false
+   },
+   "status": "gap \u2014 judgment text outstanding",
+   "outstanding": "Retrieve authoritative judgment + subsequent enactments; do not ship superseded leave rules."
+  }
+ ]
+}

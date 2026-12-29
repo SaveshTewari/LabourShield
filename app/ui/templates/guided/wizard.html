@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<p class="eyebrow">Guided intake · Starting page</p>
+<h1>{{ wizard.title }}</h1>
+<ol class="step-cue" aria-label="Progress">
+  <li class="is-current">1. Starting note</li>
+  <li>2. Review note</li>
+</ol>
+<p>{{ wizard.intro }}</p>
+<p class="status status-copper"><span class="badge st-copper">Starting page only</span> Status: Starting page only — the full check behind this card is not built into this starter page yet. You can still note what you know below. Unknown is a valid answer.</p>
+{% if wizard.slug == "solve" %}
+<div class="note-box"><p><a href="/guided/incident">Write an incident note</a> — your words are a note, not proof.</p></div>
+{% endif %}
+<form method="post" action="/guided/wizard/{{ wizard.slug }}">
+  <fieldset>
+    <legend>Starting note</legend>
+    <div class="field">
+      <label for="note_topic">{{ wizard.question }}</label>
+      <input type="text" id="note_topic" name="note_topic" autocomplete="off">
+      <p class="unknown-option">
+        <input type="checkbox" id="note_topic_unknown" name="note_topic_unknown" value="yes">
+        <label for="note_topic_unknown">I don't know</label>
+      </p>
+    </div>
+    <div class="field">
+      <label for="note_date">When did this happen, or when is it due, if you know?</label>
+      <input type="date" id="note_date" name="note_date">
+      <p class="unknown-option">
+        <input type="checkbox" id="note_date_unknown" name="note_date_unknown" value="yes">
+        <label for="note_date_unknown">I don't know the date</label>
+      </p>
+    </div>
+    <div class="field">
+      <label for="narrative">Anything else, in your own words (optional) — your words are a note, not proof</label>
+      <textarea id="narrative" name="narrative" rows="4"></textarea>
+    </div>
+  </fieldset>
+  <div class="action-row">
+    <button type="submit">Summarise my starting note</button>
+    <a class="back-link" href="/guided">Back to guided home</a>
+  </div>
+</form>
+{% endblock %}

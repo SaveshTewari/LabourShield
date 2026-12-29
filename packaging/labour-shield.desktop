@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Labour Shield (local prototype)
+Comment=South African labour relations decision-support — runs locally on 127.0.0.1:8765
+Exec=bash -c "cd __PROJECT_DIR__ && ./scripts/run.sh"
+Icon=utilities-system-monitor
+Terminal=true
+Categories=Office;Utility;
+StartupNotify=false

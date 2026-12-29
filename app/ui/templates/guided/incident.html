@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Incident note{% endblock %}
+{% block content %}
+<p class="eyebrow">Guided intake · Incident note</p>
+<h1>Incident note</h1>
+<ol class="step-cue" aria-label="Progress">
+  <li class="is-current">1. Write note</li>
+  <li>2. Review summary</li>
+</ol>
+<div class="docket-panel">
+  <p>Write what happened while it is fresh. <strong>Unknown is a valid answer</strong> — tick “I don't know” for anything you are not sure about, and leave it blank. We will show it as missing rather than guessing.</p>
+</div>
+<form method="post" action="/guided/incident">
+  <fieldset>
+    <legend>Narrative</legend>
+    <div class="field">
+      <label for="narrative">What happened, in your own words — your words are a note, not proof</label>
+      <span class="hint" id="narrative-hint">Write what you remember, in order if you can. Someone else may remember it differently — this note does not prove what happened.</span>
+      <textarea id="narrative" name="narrative" rows="6" aria-describedby="narrative-hint"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Chronology — when and where it happened</legend>
+    <div class="field-grid">
+      <div class="field">
+        <label for="incident_date">Date</label>
+        <input type="date" id="incident_date" name="incident_date">
+        <p class="unknown-option">
+          <input type="checkbox" id="incident_date_unknown" name="incident_date_unknown" value="yes">
+          <label for="incident_date_unknown">I don't know the date</label>
+        </p>
+      </div>
+      <div class="field">
+        <label for="incident_time">Time, if you know it</label>
+        <input type="time" id="incident_time" name="incident_time">
+        <p class="unknown-option">
+          <input type="checkbox" id="incident_time_unknown" name="incident_time_unknown" value="yes">
+          <label for="incident_time_unknown">I don't know the time</label>
+        </p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="location">Where it happened</label>
+      <input type="text" id="location" name="location" autocomplete="off">
+      <p class="unknown-option">
+        <input type="checkbox" id="location_unknown" name="location_unknown" value="yes">
+        <label for="location_unknown">I don't know where it happened</label>
+      </p>
+    </div>
+    <div class="field">
+      <label for="people_present">Who was there, if anyone?</label>
+      <span class="hint" id="people-hint">Use fictional names or roles only. Do not add unnecessary private details.</span>
+      <input type="text" id="people_present" name="people_present" autocomplete="off" aria-describedby="people-hint">
+      <p class="unknown-option">
+        <input type="checkbox" id="people_present_unknown" name="people_present_unknown" value="yes">
+        <label for="people_present_unknown">I don't know who was there</label>
+      </p>
+    </div>
+    <div class="field">
+      <label for="sequence">Order of events (chronology)</label>
+      <span class="hint" id="sequence-hint">For example: first…, then…, then…</span>
+      <textarea id="sequence" name="sequence" rows="4" aria-describedby="sequence-hint"></textarea>
+      <p class="unknown-option">
+        <input type="checkbox" id="sequence_unknown" name="sequence_unknown" value="yes">
+        <label for="sequence_unknown">I don't know the order of events</label>
+      </p>
+    </div>
+  </fieldset>
+
+  <div class="action-row">
+    <button type="submit">Summarise my note</button>
+    <a class="back-link" href="/guided">Back to guided home</a>
+  </div>
+</form>
+{% endblock %}

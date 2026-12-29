@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Check pay and hours{% endblock %}
+{% block content %}
+<p class="eyebrow">Guided intake · Pay and working hours</p>
+<h1>Check pay and hours</h1>
+<ol class="step-cue" aria-label="Progress">
+  <li class="is-current">1. Enter details</li>
+  <li>2. Summary &amp; checks</li>
+</ol>
+<div class="docket-panel">
+  <p>Answer what you can. <strong>Unknown is a valid answer</strong> — choose “I don't know” whenever you are not sure, and leave the box blank. We will show missing answers as missing, never as zero.</p>
+  <p>When you submit, this page shows a summary of what you entered so you can check it. Results from a pay check come from a deterministic checker (see the summary page) — the same inputs always give the same result.</p>
+</div>
+<form method="post" action="/guided/pay">
+  <fieldset>
+    <legend>Worker category</legend>
+    <div class="field">
+      <label for="worker_category">Which description fits the worker?</label>
+      <span class="hint" id="worker-category-hint">Pick the closest description. If you are not sure, choose “I don't know” — we will not guess a category for you.</span>
+      <select id="worker_category" name="worker_category" aria-describedby="worker-category-hint">
+        <option value="unsure" selected>I'm not sure — I don't know</option>
+        <option value="full-time-employee">Full-time employee</option>
+        <option value="part-time-employee">Part-time employee</option>
+        <option value="temporary-or-casual">Temporary, seasonal or casual work</option>
+        <option value="domestic-worker">Domestic worker</option>
+        <option value="farm-worker">Farm worker</option>
+        <option value="learnership">Learnership</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Pay</legend>
+    <div class="field-grid">
+      <div class="field">
+        <label for="pay_amount">Pay amount (ZAR)</label>
+        <span class="hint" id="pay-amount-hint">Enter the amount as shown on a payslip or agreement. Leave blank and tick “I don't know” below if you are not sure.</span>
+        <input type="number" id="pay_amount" name="pay_amount" min="0" step="any" inputmode="decimal" aria-describedby="pay-amount-hint">
+        <p class="unknown-option">
+          <input type="checkbox" id="pay_amount_unknown" name="pay_amount_unknown" value="yes">
+          <label for="pay_amount_unknown">I don't know my pay amount</label>
+        </p>
+      </div>
+      <div class="field">
+        <label for="pay_basis">What does this pay amount cover?</label>
+        <span class="hint" id="pay-basis-hint">For example, an amount per hour, per week, or per month.</span>
+        <select id="pay_basis" name="pay_basis" aria-describedby="pay-basis-hint">
+          <option value="unsure" selected>I'm not sure — I don't know</option>
+          <option value="per-hour">Per hour</option>
+          <option value="per-day">Per day</option>
+          <option value="per-week">Per week</option>
+          <option value="per-month">Per month</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Minimum wage coverage</legend>
+    {% for key, label, kind, hint in wage_fields %}
+    <div class="field">
+      <label for="{{ key }}">{{ label }}</label>
+      <span class="hint" id="{{ key }}-hint">{{ hint }}</span>
+      {% if kind.startswith("select:") %}
+      <select id="{{ key }}" name="{{ key }}" aria-describedby="{{ key }}-hint">
+        <option value="">I don't know</option>
+        {% for value in kind[7:].split("|") %}
+        <option value="{{ value }}">{{ value.replace("_", " ") }}</option>
+        {% endfor %}
+      </select>
+      {% else %}
+      <input type="number" id="{{ key }}" name="{{ key }}" min="0" step="1" aria-describedby="{{ key }}-hint">
+      {% endif %}
+    </div>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset>
+    <legend>Hours and days</legend>
+    <div class="field-grid">
+      <div class="field">
+        <label for="annual_earnings">Annual amount (ZAR)</label>
+        <span class="hint" id="annual-hint">{{ earnings_hint }}</span>
+        <input type="number" id="annual_earnings" name="annual_earnings" min="0" step="any" aria-describedby="annual-hint">
+      </div>
+      <div class="field">
+        <label for="earnings_basis">What does the amount represent?</label>
+        <select id="earnings_basis" name="earnings_basis">
+          <option value="">I don't know</option>
+          <option value="statutory">Confirmed statutory earnings</option>
+          <option value="gross">Gross pay or cost-to-company</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label for="hours_scope">Do the standard working-time rules otherwise apply?</label>
+        <span class="hint" id="scope-hint">{{ scope_hint }}</span>
+        <select id="hours_scope" name="hours_scope" aria-describedby="scope-hint">
+          <option value="">I don't know</option>
+          <option value="standard">Standard limits</option>
+          <option value="exception_or_variation">Possible exception or variation</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ordinary_hours_per_day">Longest ordinary day (hours)</label>
+        <input type="number" id="ordinary_hours_per_day" name="ordinary_hours_per_day" min="0" step="any">
+      </div>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label for="ordinary_hours_per_week">Ordinary hours per week</label>
+        <span class="hint" id="hours-hint">Normal hours, before overtime, if you know them.</span>
+        <input type="number" id="ordinary_hours_per_week" name="ordinary_hours_per_week" min="0" step="any" inputmode="decimal" aria-describedby="hours-hint">
+        <p class="unknown-option">
+          <input type="checkbox" id="ordinary_hours_per_week_unknown" name="ordinary_hours_per_week_unknown" value="yes">
+          <label for="ordinary_hours_per_week_unknown">I don't know the ordinary hours per week</label>
+        </p>
+      </div>
+      <div class="field">
+        <label for="days_per_week">Days worked per week</label>
+        <span class="hint" id="days-hint">A number from 0 to 7.</span>
+        <input type="number" id="days_per_week" name="days_per_week" min="0" max="7" step="any" inputmode="decimal" aria-describedby="days-hint">
+        <p class="unknown-option">
+          <input type="checkbox" id="days_per_week_unknown" name="days_per_week_unknown" value="yes">
+          <label for="days_per_week_unknown">I don't know the days per week</label>
+        </p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Date and notes</legend>
+    <div class="field">
+      <label for="assessment_date">Assessment date — the date this pay relates to</label>
+      <span class="hint" id="date-hint">For example, the pay date or the week you are asking about.</span>
+      <input type="date" id="assessment_date" name="assessment_date" aria-describedby="date-hint">
+      <p class="unknown-option">
+        <input type="checkbox" id="assessment_date_unknown" name="assessment_date_unknown" value="yes">
+        <label for="assessment_date_unknown">I don't know the date</label>
+      </p>
+    </div>
+    <div class="field">
+      <label for="narrative">Anything else about the pay, in your own words (optional) — your words are a note, not proof</label>
+      <span class="hint" id="narrative-hint">A note helps a person reading this later. It does not prove what was paid.</span>
+      <textarea id="narrative" name="narrative" rows="4" aria-describedby="narrative-hint"></textarea>
+    </div>
+  </fieldset>
+
+  <div class="action-row">
+    <button type="submit">Summarise what I entered</button>
+    <a class="back-link" href="/guided">Back to guided home</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Pay summary{% endblock %}
+{% block content %}
+<p class="eyebrow">Guided intake · Pay summary</p>
+<h1>Check pay and hours — your summary</h1>
+<ol class="step-cue" aria-label="Progress">
+  <li class="is-done">1. Enter details</li>
+  <li class="is-current">2. Summary &amp; checks</li>
+</ol>
+{% set is_incomplete = missing or ("Incomplete" in status_text|string) or ("could not be checked" in status_text|string) %}
+<p class="status{% if is_incomplete %} status-warn{% endif %}">
+  {% if is_incomplete %}<span class="badge st-warn">Incomplete / Unknown</span>{% else %}<span class="badge st-teal">Checker summary</span>{% endif %}
+  {{ status_text }}
+</p>
+<p>Check the summary below. If anything is wrong, go back and change it — nothing here is saved or sent.</p>
+{% set checker_labels = ("Minimum wage check", "Working-hours check", "Earnings threshold") %}
+{% set prose_labels = ("Anything else you noted (a note, not proof)",) %}
+{% set missing_sentinels = ("Not given", "Not written", "Not provided", "Unknown", "Not given — I don't know", "Not written — unknown is a valid answer") %}
+<dl class="summary">
+  {% for label, value in rows %}
+  {% set vs = value|string %}
+  {% set vt = vs.strip() %}
+  {% set is_checker = label in checker_labels %}
+  {% set is_prose = label in prose_labels %}
+  <dt>{{ label }}</dt>
+  {% if is_checker and vs.startswith("[unknown]") %}
+  <dd class="sum-unknown"><span class="badge st-warn">Unknown</span> {{ value }}</dd>
+  {% elif is_checker and vs.startswith("[unavailable]") %}
+  <dd class="sum-mut"><span class="badge st-mut">Unsupported coverage</span> {{ value }}</dd>
+  {% elif is_checker and vs.startswith("[not_applicable]") %}
+  <dd class="sum-mut"><span class="badge st-mut">Not applicable</span> {{ value }}</dd>
+  {% elif is_checker and vs.startswith("[manual_review]") %}
+  <dd class="sum-copper"><span class="badge st-copper">Human review required</span> {{ value }}</dd>
+  {% elif is_checker and vs.startswith("[potential_concern]") %}
+  <dd class="sum-unknown"><span class="badge st-warn">Potential concern</span> {{ value }}</dd>
+  {% elif is_checker and vs.startswith("[supported_finding]") %}
+  <dd class="sum-bad"><span class="badge st-bad">Supported finding</span> {{ value }}</dd>
+  {% elif is_checker and vs.startswith("[no_issue_in_scope]") %}
+  <dd class="sum-teal"><span class="badge st-teal">Scope checked</span> {{ value }}</dd>
+  {% elif (label == "Pay check — daily basis") or ((not is_prose) and (label == "Worker category") and vt.endswith("(unsure)")) %}
+  <dd class="sum-unknown"><span class="badge st-warn">Unknown / Needs review</span> {{ value }}</dd>
+  {% elif (not is_prose) and ((vt in missing_sentinels) or vt.endswith("(I don't know was also ticked)")) %}
+  <dd class="sum-missing"><span class="badge st-warn">Missing</span> {{ value }}</dd>
+  {% else %}
+  <dd class="num">{{ value }}</dd>
+  {% endif %}
+  {% endfor %}
+</dl>
+{% if missing %}
+<div class="missing-box" role="note">
+  <span class="badge st-warn">Missing / Unknown</span>
+  <p><strong>Missing information:</strong> {{ missing | join(", ") }}. Unknown is a valid answer, and missing information cannot be cleared.</p>
+</div>
+{% endif %}
+<div class="docket-panel">
+  <h2>How a pay result is worked out</h2>
+  <p>The summary lists your answers first. The check results follow and explain what the checker could determine from those answers. Missing information stays unknown. These results are not legal advice.</p>
+</div>
+<div class="action-row">
+  <a class="back-link" href="/guided/pay">Change answers</a>
+  <a class="back-link" href="/guided">Back to guided home</a>
+</div>
+{% endblock %}
